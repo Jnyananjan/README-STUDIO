@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Create a GitHub README with themed SVG cards, a live preview, and a ready-to-use download.">
+  <meta name="color-scheme" content="light">
+  <meta name="readme-studio-repository" content="https://github.com/Jnyananjan/README-STUDIO.git">
+  <title>README Studio — Your README workspace</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23ffe600'/%3E%3Ctext x='5' y='28' font-size='26'%3E✦%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./web/style.css">
+  <script type="module" src="./web/app.mjs"></script>
+  <script type="module" src="./web/onboarding.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Skip to the editor</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./"><span class="brand-icon" aria-hidden="true">✦</span><span>README <strong>Studio</strong></span></a>
+      <div class="topbar-links">
+        <button id="openAgent" class="header-button" type="button">AI setup</button>
+        <button id="openHelp" class="header-button" type="button">Help</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="workspace-bar">
+      <p id="status" role="status" aria-live="polite">Preparing your preview…</p>
+      <button id="toggleWorkspace" class="view-switch" type="button" aria-controls="workspace" aria-pressed="false">Show preview</button>
+    </div>
+
+    <div class="workspace" id="workspace" data-mobile-view="editor">
+      <form id="builder" class="editor" novalidate>
+        <div class="editor-heading"><h1>README editor</h1><button id="clear" class="text-button" type="button">Start fresh</button></div>
+        <nav class="section-nav" aria-label="Jump to settings">
+          <a href="#pane-profile" data-jump="profile">Profile</a>
+          <a href="#pane-projects" data-jump="projects">Projects</a>
+          <a href="#pane-style" data-jump="style">Style</a>
+          <a href="#pane-finish" data-jump="finish">Finishing</a>
+        </nav>
+        <div class="editor-scroll">
+          <section class="panel" id="pane-profile" tabindex="-1" data-pane="profile" aria-labelledby="heading-profile">
+            <div class="section-head"><h2 id="heading-profile">Profile</h2><p>Your name and a short line about what you build.</p></div>
+            <label>Your name<input id="name" maxlength="40" autocomplete="name" required></label>
+            <div class="visibility-row"><label>GitHub username<input id="username" maxlength="39" autocomplete="off" spellcheck="false" required></label><label class="visibility-check"><input id="showUsername" type="checkbox" checked aria-label="Show GitHub username"> Show</label></div>
+            <label>Your one-line introduction<input id="headline" maxlength="85" placeholder="Building useful things, one idea at a time." required></label>
+            <label class="check-label"><input id="showHero" type="checkbox" checked>Show the profile header</label>
+            <details class="optional-details"><summary>Header details &amp; portrait</summary><div class="details-content">
+              <div class="visibility-row"><label>Header strip text<input id="heroEyebrow" maxlength="48" value="SELECTED WORK / PROFILE"></label><label class="visibility-check"><input id="showHeroEyebrow" type="checkbox" checked aria-label="Show or enable header strip text"> Show</label></div>
+              <div class="visibility-row"><label>Header destination <span class="optional">optional</span><input id="heroUrl" type="text" inputmode="url" placeholder="your.site or https://..."></label><label class="visibility-check"><input id="linkHero" type="checkbox" checked aria-label="Show or enable header destination"> Link</label></div>
+              <div class="visibility-row"><label class="upload">Portrait <span class="optional">optional</span><input id="portrait" type="file" accept="image/png,image/jpeg,image/webp"><small>PNG, JPG or WebP, up to 2 MB. Nothing is preselected.</small></label><label class="visibility-check"><input id="showPortrait" type="checkbox" checked aria-label="Show or enable portrait"> Show</label></div>
+              <button id="removePortrait" class="text-button" type="button" hidden>Remove portrait</button>
+            </div></details>
+          </section>
+
+          <section class="panel" id="pane-projects" tabindex="-1" data-pane="projects" aria-labelledby="heading-projects">
+            <div class="section-head section-head-row"><div><h2 id="heading-projects">Projects</h2><span class="project-counter" id="projectCount"></span></div><button class="add-button" id="addProject" type="button">＋ Add project</button></div>
+            <div id="projects"></div>
+            <details class="optional-details"><summary>Shared card details</summary><div class="details-content">
+              <div class="visibility-row"><label>Project strip text<input id="seriesLabel" maxlength="48" value="FEATURED PROJECTS"></label><label class="visibility-check"><input id="showSeries" type="checkbox" checked aria-label="Show or enable project strip text"> Show</label></div>
+              <label class="check-label"><input id="showNumbers" type="checkbox" checked>Show project numbers</label>
+            </div></details>
+          </section>
+
+          <section class="panel" id="pane-style" tabindex="-1" data-pane="style" aria-labelledby="heading-style">
+            <div class="section-head"><h2 id="heading-style">Style &amp; colors</h2><p>One visual style and palette for the whole README.</p></div>
+            <fieldset class="style-picker"><legend class="sr-only">Visual style</legend>
+              <label class="style-option"><input type="radio" name="style" value="comic" checked><span class="style-swatch comic">Aa<span>✦</span></span><b>Comic</b><small>Bold &amp; playful</small></label>
+              <label class="style-option"><input type="radio" name="style" value="blueprint"><span class="style-swatch blueprint">Aa<span>+</span></span><b>Blueprint</b><small>Technical</small></label>
+              <label class="style-option"><input type="radio" name="style" value="minimal"><span class="style-swatch minimal">Aa<span>↗</span></span><b>Minimal</b><small>Clean &amp; quiet</small></label>
+            </fieldset>
+            <details class="optional-details color-details"><summary>Customize all colors</summary><div class="details-content"><p class="hint">Changes apply to every card, banner, and footer.</p><div id="colorControls" class="color-grid"></div><button id="resetColors" type="button" class="text-button">Reset to this style's colors</button></div></details>
+          </section>
+
+          <section class="panel" id="pane-finish" tabindex="-1" data-pane="finish" aria-labelledby="heading-finish">
+            <div class="section-head"><h2 id="heading-finish">View more &amp; footer</h2><p>Add a route to the rest of your work and your own sign-off.</p></div>
+            <details class="field-group editor-disclosure"><summary>View-more strip</summary><div class="details-content">
+              <label class="check-label"><input id="showMore" type="checkbox" checked>Show the view-more strip</label>
+              <div class="visibility-row"><label>View-more heading<input id="moreTitle" maxlength="46" value="MORE IDEAS. MORE BUILDS."></label><label class="visibility-check"><input id="showMoreTitle" type="checkbox" checked aria-label="Show or enable view-more heading"> Show</label></div>
+              <div class="visibility-row"><label>View-more description<input id="moreSubtitle" maxlength="80" value="Explore the full collection."></label><label class="visibility-check"><input id="showMoreSubtitle" type="checkbox" checked aria-label="Show or enable view-more description"> Show</label></div>
+              <div class="visibility-row"><label>Button text<input id="moreLabel" maxlength="22" value="View all work"></label><label class="visibility-check"><input id="showMoreButton" type="checkbox" checked aria-label="Show or enable button text"> Show</label></div>
+              <div class="visibility-row"><label>Destination <span class="optional">optional</span><input id="moreUrl" type="text" inputmode="url" placeholder="your.site/#work"></label><label class="visibility-check"><input id="linkMore" type="checkbox" checked aria-label="Show or enable destination"> Link</label></div>
+              <p class="hint">The small button appears when you add a destination.</p>
+            </div></details>
+            <details class="field-group editor-disclosure"><summary>Footer</summary><div class="details-content">
+              <label class="check-label"><input id="showFooter" type="checkbox" checked>Show the footer</label>
+              <label>Footer message<input id="footerText" maxlength="100" placeholder="Made with love by your name"></label>
+              <div class="visibility-row"><label>Footer destination <span class="optional">optional</span><input id="footerUrl" type="text" inputmode="url" placeholder="your.site or mailto:you@example.com"></label><label class="visibility-check"><input id="linkFooter" type="checkbox" checked aria-label="Show or enable footer destination"> Link</label></div>
+            </div></details>
+          </section>
+        </div>
+
+      </form>
+
+      <aside class="preview-panel" aria-label="README preview">
+        <div class="preview-toolbar">
+          <h2>Live preview</h2>
+          <div class="preview-controls">
+            <div class="viewport-toggle" role="group" aria-label="Preview width"><button type="button" id="desktop" aria-pressed="true">Wide</button><button type="button" id="mobile" aria-pressed="false">Phone</button></div>
+            <div class="interaction-toggle" role="group" aria-label="Preview interaction"><button id="editMode" type="button" aria-pressed="true">Edit</button><button id="testMode" type="button" aria-pressed="false">Test links ↗</button></div>
+            <button class="download-button" id="download" type="button" disabled>Download ZIP <span aria-hidden="true">↓</span></button>
+          </div>
+        </div>
+        <div class="preview-stage" tabindex="0" aria-label="Scrollable preview artwork">
+          <div class="preview-meta"><span id="demoBadge">Includes demo work</span><span id="editingLabel">Select preview text to edit.</span></div>
+          <div id="preview" class="preview-readme"></div>
+          <div id="emptyPreview" class="empty-preview" hidden><h3>No cards to preview</h3><p>Add a project card to start building your README.</p><button id="emptyAdd" type="button" class="add-button">Add a project</button></div>
+        </div>
+      </aside>
+    </div>
+    <footer class="site-footer"><span>Made with <span class="heart">♥</span> by <a href="https://github.com/jnyananjan" target="_blank" rel="noopener noreferrer">Jnyananjan</a>.</span><span>No account. No API key. Your images stay here.</span></footer>
+  </main>
+  <dialog id="agentDialog" aria-labelledby="agentTitle">
+    <div class="dialog-heading"><h2 id="agentTitle">Set up with an AI agent</h2><form method="dialog"><button class="text-button">Close</button></form></div>
+      <div class="agent-content">
+        <div class="agent-copy"><p>Enter your GitHub username, copy your personal setup prompt, and paste it into your coding agent. It will ask questions and build your README with you.</p><p class="agent-clients">Codex · Claude Code · Cursor · Antigravity · VS Code</p><small>Your agent needs file and terminal access. No skill installation required.</small></div>
+        <div class="agent-controls">
+          <label>Your GitHub username or profile URL<input id="agentUsername" type="text" placeholder="your-username or github.com/your-username" autocomplete="off" spellcheck="false"></label>
+          <details id="agentRepoFallback"><summary>Published repository address (optional)</summary><label>README Studio repository URL <span class="optional">for sharing with other users</span><input id="agentRepo" type="url" placeholder="https://github.com/owner/readme-studio"></label></details>
+          <button id="copyAgentPrompt" class="secondary-button" type="button" disabled>Copy the agent prompt <span aria-hidden="true">↗</span></button>
+          <p id="agentStatus" role="status" aria-live="polite"></p>
+          <details><summary>Read the prompt</summary><textarea id="agentPrompt" readonly rows="6" aria-label="Prompt to paste into your coding agent"></textarea></details>
+        </div>
+      </div>
+  </dialog>
+  <dialog id="helpDialog" aria-labelledby="helpTitle">
+    <div class="dialog-heading"><h2 id="helpTitle">Put your README on GitHub</h2><form method="dialog"><button class="text-button">Close</button></form></div>
+    <div class="dialog-body">
+      <ol>
+        <li>Download and extract your ZIP.</li>
+        <li>Copy <code>README.md</code> and <code>assets/</code> into the public repository named after your GitHub username.</li>
+        <li>Review your links, then commit the files.</li>
+      </ol>
+      <details class="editor-disclosure help-guide">
+        <summary>Read the full builder guide</summary>
+        <h3>Set up your profile</h3>
+        <p>Enter your name, GitHub username, and introduction. Clear <strong>Show</strong> beside the username to hide it on the card. The username still names your ZIP and identifies your profile repository.</p>
+        <h3>Add projects and links</h3>
+        <p>Give each project a name and description. Add an optional URL under <strong>Link &amp; button</strong>. The entire card links to that URL. Use the checkbox beside the button label to show or hide the visual button independently.</p>
+        <p>Separate up to three tech tags with commas. Upload a PNG, JPG, or WebP up to 2 MB if you want an image. The sample projects are marked as demo work. Clear that mark once you replace a sample with your own project.</p>
+        <h3>Choose a style and finish</h3>
+        <p>Pick Comic, Blueprint, or Minimal, and adjust the shared colors if you like. Under Finishing, you can add a link to more work and write your own footer. Clear the checkbox next to any optional element to hide it in the preview and export.</p>
+        <h3>Review and download</h3>
+        <p>Use Wide and Phone to check both widths. In Edit mode, select preview text to open its field. Switch to Test links to try the card destinations. Download ZIP includes the README, SVG assets, an offline preview, and an editable config.</p>
+        <h3>Use a coding agent</h3>
+        <p>Choose <strong>AI setup</strong>, enter your GitHub username, and copy the personalized prompt into a coding agent with access to files and a terminal. It will ask you about your profile and projects before generating the files.</p>
+      </details>
+    </div>
+  </dialog>
+  <dialog id="resetDialog" aria-labelledby="resetTitle">
+    <div class="dialog-heading"><h2 id="resetTitle">Start a blank draft?</h2></div>
+    <div class="dialog-body"><p>This clears your current edits, including uploaded images.</p><form method="dialog" class="dialog-actions"><button class="text-button" value="cancel" autofocus>Keep editing</button><button id="confirmReset" class="secondary-button" value="reset">Clear draft</button></form></div>
+  </dialog>
+  <noscript>This builder needs JavaScript. You can also use the offline Node.js generator described in README.md.</noscript>
+</body>
+</html>

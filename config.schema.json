@@ -1,0 +1,237 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "README Studio profile configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "name",
+    "username",
+    "headline",
+    "projects"
+  ],
+  "properties": {
+    "style": {
+      "enum": [
+        "comic",
+        "blueprint",
+        "minimal"
+      ]
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+    },
+    "username": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 39,
+      "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?$"
+    },
+    "headline": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 85
+    },
+    "portrait": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024
+    },
+    "projects": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "description",
+          "tags"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 48,
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 36
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 90
+          },
+          "category": {
+            "type": "string",
+            "maxLength": 30
+          },
+          "tags": {
+            "type": "array",
+            "maxItems": 3,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 16
+            }
+          },
+          "url": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "image": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024
+          },
+          "imageFit": {
+            "enum": [
+              "contain",
+              "cover"
+            ]
+          },
+          "artwork": {
+            "enum": [
+              "none",
+              "keypad",
+              "terminal",
+              "robot",
+              "web"
+            ]
+          },
+          "demo": {
+            "type": "boolean"
+          },
+          "buttonLabel": {
+            "type": "string",
+            "maxLength": 24
+          },
+          "showButton": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "moreProjects": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 22
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 46
+        },
+        "subtitle": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "url": {
+          "type": "string",
+          "maxLength": 2048
+        }
+      }
+    },
+    "credit": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+    },
+    "$schema": {
+      "type": "string"
+    },
+    "colors": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "paper": {
+          "type": "string",
+          "pattern": "^#[A-Fa-f0-9]{6}$"
+        },
+        "ink": {
+          "type": "string",
+          "pattern": "^#[A-Fa-f0-9]{6}$"
+        },
+        "muted": {
+          "type": "string",
+          "pattern": "^#[A-Fa-f0-9]{6}$"
+        },
+        "accent": {
+          "type": "string",
+          "pattern": "^#[A-Fa-f0-9]{6}$"
+        },
+        "accentInk": {
+          "type": "string",
+          "pattern": "^#[A-Fa-f0-9]{6}$"
+        },
+        "art": {
+          "type": "string",
+          "pattern": "^#[A-Fa-f0-9]{6}$"
+        },
+        "artInk": {
+          "type": "string",
+          "pattern": "^#[A-Fa-f0-9]{6}$"
+        },
+        "secondary": {
+          "type": "string",
+          "pattern": "^#[A-Fa-f0-9]{6}$"
+        }
+      }
+    },
+    "seriesLabel": {
+      "type": "string",
+      "maxLength": 48
+    },
+    "showNumbers": {
+      "type": "boolean"
+    },
+    "hero": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "eyebrow": {
+          "type": "string",
+          "maxLength": 48
+        },
+        "showUsername": {
+          "type": "boolean"
+        },
+        "url": {
+          "type": "string",
+          "maxLength": 2048
+        }
+      }
+    },
+    "footer": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "url": {
+          "type": "string",
+          "maxLength": 2048
+        }
+      }
+    }
+  }
+}

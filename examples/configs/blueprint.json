@@ -1,0 +1,69 @@
+{
+  "style": "blueprint",
+  "name": "Alex Rivera",
+  "username": "alex-rivera",
+  "headline": "Building small tools with a little personality.",
+  "projects": [
+    {
+      "id": "shortcut-lab",
+      "name": "Shortcut Lab",
+      "description": "A tiny control deck for everyday workflows.",
+      "category": "Hardware / demo build",
+      "tags": [
+        "Microcontroller",
+        "Desktop tools",
+        "PCB design"
+      ],
+      "artwork": "none",
+      "url": "https://example.com/shortcut-lab",
+      "demo": true
+    },
+    {
+      "id": "pocket-assistant",
+      "name": "Pocket Assistant",
+      "description": "An experimental assistant for notes and ideas.",
+      "category": "Software / demo build",
+      "tags": [
+        "TypeScript",
+        "AI APIs",
+        "Open source"
+      ],
+      "artwork": "none",
+      "url": "https://example.com/pocket-assistant",
+      "demo": true
+    },
+    {
+      "id": "track-runner",
+      "name": "Track Runner",
+      "description": "A little robot learning to follow a marked path.",
+      "category": "Robotics / demo build",
+      "tags": [
+        "Embedded C++",
+        "Sensors",
+        "PID control"
+      ],
+      "artwork": "none",
+      "url": "https://example.com/track-runner",
+      "demo": true
+    },
+    {
+      "id": "match-board",
+      "name": "Match Board",
+      "description": "A clean home for scores, fixtures, and standings.",
+      "category": "Web / demo build",
+      "tags": [
+        "React",
+        "JavaScript",
+        "Dashboard"
+      ],
+      "artwork": "none",
+      "url": "https://example.com/match-board",
+      "demo": true
+    }
+  ],
+  "moreProjects": {
+    "label": "View all work",
+    "url": "https://example.com/#projects"
+  },
+  "credit": "Alex Rivera"
+}

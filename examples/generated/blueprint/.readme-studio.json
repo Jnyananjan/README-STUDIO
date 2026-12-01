@@ -1,0 +1,54 @@
+{
+  "generator": "readme-studio",
+  "version": 1,
+  "style": "blueprint",
+  "files": [
+    "README.md",
+    "preview.html",
+    "assets/hero.svg",
+    "assets/project-shortcut-lab.svg",
+    "assets/project-pocket-assistant.svg",
+    "assets/project-track-runner.svg",
+    "assets/project-match-board.svg",
+    "assets/view-all.svg",
+    "assets/footer.svg"
+  ],
+  "checksums": [
+    {
+      "name": "README.md",
+      "sha256": "ffe0ba2566ee92c439ca903b59bf803262af4d602689626f28251527e564df65"
+    },
+    {
+      "name": "preview.html",
+      "sha256": "db230facbb86bd29dcea7274dea76c441ac9ebf4a0884f4d18fb2dff65976f52"
+    },
+    {
+      "name": "assets/hero.svg",
+      "sha256": "24a636b0d87dd3c40c671fd6d6e5ecbb3d168743f3aa30a56b42e41d1be51fca"
+    },
+    {
+      "name": "assets/project-shortcut-lab.svg",
+      "sha256": "306e9d94b5d10c185941d06ac22e93d2323b8769223c27662361efd7373c2cb3"
+    },
+    {
+      "name": "assets/project-pocket-assistant.svg",
+      "sha256": "ff2ca344734b33f3a572daa2d9ea0c1dffc975102e72b9327f223b9fe8d19fdc"
+    },
+    {
+      "name": "assets/project-track-runner.svg",
+      "sha256": "7446ccaec1023e8695ae25e7f97ac4506f2bebef99160ee8d0ca3077914e8c0a"
+    },
+    {
+      "name": "assets/project-match-board.svg",
+      "sha256": "4564941efa169e981a54dd5e3a02c787d5d4d61ee504145676e7fab9da07a525"
+    },
+    {
+      "name": "assets/view-all.svg",
+      "sha256": "7562cc2714736afc7dc9259a7752789cb4cf95d5cae5799cf885eb33c438f710"
+    },
+    {
+      "name": "assets/footer.svg",
+      "sha256": "256322d7e4285638ea7c30ae9450e043b74f329bdf0eb306aeba76a5c23630f6"
+    }
+  ]
+}

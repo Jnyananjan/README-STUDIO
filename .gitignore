@@ -1,0 +1,12 @@
+node_modules/
+output/
+coverage/
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+!.env.example
+
+# Local design-tool state
+.impeccable/

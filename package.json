@@ -1,0 +1,23 @@
+{
+  "name": "readme-studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "An open-source agent skill and offline SVG generator for expressive GitHub profile READMEs.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Jnyananjan Sarkar (https://github.com/Jnyananjan)",
+  "repository": { "type": "git", "url": "git+https://github.com/Jnyananjan/README-STUDIO.git" },
+  "homepage": "https://github.com/Jnyananjan/README-STUDIO#readme",
+  "bugs": { "url": "https://github.com/Jnyananjan/README-STUDIO/issues" },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "validate": "node scripts/validate.mjs",
+    "examples": "node scripts/build-examples.mjs",
+    "test": "node --test",
+    "check": "node --test && node scripts/check-examples.mjs",
+    "start": "node scripts/serve.mjs"
+  }
+}

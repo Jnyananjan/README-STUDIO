@@ -1,0 +1,4 @@
+interface:
+  display_name: "README Studio"
+  short_description: "Design GitHub READMEs with themed SVG project cards"
+  default_prompt: "Use $readme-studio to build a GitHub profile README with a coherent SVG style and independently linked project cards."

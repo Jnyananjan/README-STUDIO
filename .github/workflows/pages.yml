@@ -1,0 +1,34 @@
+name: Publish browser builder
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+      - name: Prepare public builder
+        run: |
+          mkdir -p _site/scripts _site/styles
+          cp index.html README.md _site/
+          cp -R web _site/
+          cp scripts/config.mjs scripts/render.mjs scripts/shared.mjs scripts/zip.mjs scripts/onboarding.mjs scripts/draft.mjs _site/scripts/
+          cp styles/palettes.mjs _site/styles/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
