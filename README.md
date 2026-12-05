@@ -21,6 +21,14 @@ README Studio builds a coordinated GitHub profile: a banner, independently linke
 
 **No API key. No runtime dependencies. No tracking. No automatic publishing.**
 
+## Watch the browser builder
+
+Add your profile and projects, switch between Comic, Blueprint, and Minimal, then download `README.md` and its SVG assets in one ZIP.
+
+<p align="center">
+  <img src="./docs/previews/README-Studio-demo.gif" width="840" alt="README Studio demo: edit a GitHub profile, add a project, preview three styles, and download the ZIP." />
+</p>
+
 ## Let your agent do it
 
 **For people who want help with the whole process.** Copy this prompt into a coding agent with access to files and a terminal.
